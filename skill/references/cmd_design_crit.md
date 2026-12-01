@@ -1,4 +1,4 @@
-# `/spec design crit` — Design Crit
+# `/vibe-crafting design crit` — Design Crit
 
 Multi-phase agentic review of spec/design documents. Identifies design concerns, runs focused sub-agents per concern area, produces persistent review artifacts, and offers an interactive resolution phase to triage and fix issues found.
 

@@ -1,4 +1,4 @@
-# `/spec implement` — Implement Project
+# `/vibe-crafting implement` — Implement Project
 
 Implement the active project.
 
@@ -68,7 +68,7 @@ If any are missing or `status: draft`:
 > Project spec is incomplete. The following artifacts need attention:
 > - [missing/draft artifacts]
 >
-> Use `/spec continue` to finish speccing before implementing.
+> Use `/vibe-crafting continue` to finish speccing before implementing.
 
 ### Project Files
 
@@ -80,12 +80,12 @@ If `specs/projects/PROJECT_NAME/backlog.md` exists, read it. You may route revie
 
 ### Routing
 
-> **Note:** For one-off tasks without a full spec, use `/spec task` instead.
+> **Note:** For one-off tasks without a full spec, use `/vibe-crafting task` instead.
 
-- `/spec implement` (no args): Ask "Implement next phase or all remaining phases?"
-- `/spec implement next` or `/spec impl next`: Single phase
-- `/spec implement all` or `/spec impl all`: All remaining phases
-- `/spec implement phase N` or `/spec impl phase N`: Specific single phase
+- `/vibe-crafting implement` (no args): Ask "Implement next phase or all remaining phases?"
+- `/vibe-crafting implement next` or `/vibe-crafting impl next`: Single phase
+- `/vibe-crafting implement all` or `/vibe-crafting impl all`: All remaining phases
+- `/vibe-crafting implement phase N` or `/vibe-crafting impl phase N`: Specific single phase
 
 ## Single Phase Flow
 
@@ -245,7 +245,7 @@ Outside the Backlog phase, you do not edit the backlog yourself. Pass routed ite
 
 ### Running the Backlog Phase
 
-This is the one phase that stops for the user — it is last, so an autonomous run finishes everything else first. It starts differently from every other phase: the items need decisions before anyone can build, so the phase runs its own interview first, then executes what was decided — as a phase run, as `/spec task` runs, or as a mix.
+This is the one phase that stops for the user — it is last, so an autonomous run finishes everything else first. It starts differently from every other phase: the items need decisions before anyone can build, so the phase runs its own interview first, then executes what was decided — as a phase run, as `/vibe-crafting task` runs, or as a mix.
 
 → **When you reach the Backlog phase, read [references/shared/backlog_phase.md](shared/backlog_phase.md) and follow it precisely.** Do not load it before then — it applies to no other phase.
 

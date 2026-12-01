@@ -1,6 +1,6 @@
-# `/spec setup` — Repo Setup
+# `/vibe-crafting setup` — Repo Setup
 
-One-time (or incremental) setup for using the spec skill in a repo. Idempotent — won't clobber existing setup, only extends what's missing.
+One-time (or incremental) setup for using the vibe-crafting skill in a repo. Idempotent — won't clobber existing setup, only extends what's missing.
 
 ## Steps
 
@@ -14,7 +14,7 @@ Add `.specs_skill_state/` and `reviews/` to `.gitignore`:
 
 These directories should never be committed:
 - `.specs_skill_state/` tracks per-user state (current project).
-- `reviews/` contains local code review artifacts from `/spec deep cr`.
+- `reviews/` contains local code review artifacts from `/vibe-crafting deep cr`.
 
 ### 2. Directory Creation
 
@@ -141,7 +141,7 @@ Setup complete:
 - [Created /specs/monorepo.md if monorepo]
 - [Suggestions for external knowledge configuration]
 
-You're ready to run `/spec new_project` to start your first spec'd project.
+You're ready to run `/vibe-crafting new_project` to start your first spec'd project.
 ```
 
 ## Notes

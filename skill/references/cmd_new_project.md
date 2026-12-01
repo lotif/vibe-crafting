@@ -1,4 +1,4 @@
-# `/spec new_project` — Create a New Project
+# `/vibe-crafting new_project` — Create a New Project
 
 The primary planning flow. Creates a new project spec under `/specs/projects/PROJECT_NAME/` and walks through all planning steps.
 
@@ -15,7 +15,7 @@ If an active project exists and has incomplete work:
 > - [specs still in draft]
 > - [implementation phases remaining]
 >
-> Use `/spec continue` to resume work on that project, or confirm you want to start a new project.
+> Use `/vibe-crafting continue` to resume work on that project, or confirm you want to start a new project.
 
 Wait for user confirmation before proceeding.
 
@@ -267,4 +267,4 @@ Phase plans (`/phase_plans/phase_N.md`) are written by the coding agent at the s
 
 Next steps for the user:
 
-> Your project spec is complete. Use `/spec implement` to start building, or `/spec implement phase 1` for the first phase.
+> Your project spec is complete. Use `/vibe-crafting implement` to start building, or `/vibe-crafting implement phase 1` for the first phase.

@@ -1,6 +1,6 @@
 # Fan-Out Pattern
 
-The shape shared by `/spec deep cr`, `/spec design crit`, and `/spec research`: **determine scope → design N units of work → write a plan → fan out one sub-agent per unit → wait and re-dispatch failures → collapse the results into one consolidated summary.**
+The shape shared by `/vibe-crafting deep cr`, `/vibe-crafting design crit`, and `/vibe-crafting research`: **determine scope → design N units of work → write a plan → fan out one sub-agent per unit → wait and re-dispatch failures → collapse the results into one consolidated summary.**
 
 This file is the mechanics. Your command file supplies the specifics: what a unit is (a review phase, a research subtopic), what the plan and summary files are called, where they live, and any preconditions or extra pauses of its own.
 

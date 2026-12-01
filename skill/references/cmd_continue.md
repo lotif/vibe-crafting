@@ -1,4 +1,4 @@
-# `/spec continue` — Resume Work
+# `/vibe-crafting continue` — Resume Work
 
 Resume work on the active project. The "what should I do next?" command.
 
@@ -52,7 +52,7 @@ Set the selected project as active and proceed to step 3.
 
 **If active work is a task** (`Current Task:` format):
 - Read the task file from `.specs_skill_state/tasks/[slug].md`
-- If `status: active`: offer to resume implementation (re-enter the implement flow via `/spec task` mechanics)
+- If `status: active`: offer to resume implementation (re-enter the implement flow via `/vibe-crafting task` mechanics)
 - If `status: complete`: report done, suggest next action
 
 Task resume enters the implementation flow directly — no clarification re-run.
@@ -92,15 +92,15 @@ Load the corresponding step reference file (step_functional_spec.md, step_archit
 >
 > Implement next phase only, or all remaining phases?
 
-This routes to `/spec implement` behavior.
+This routes to `/vibe-crafting implement` behavior.
 
 **If all phases complete:**
 
 > Project [PROJECT_NAME] — all phases implemented!
 >
 > What would you like to do?
-> - Start a new project: `/spec new_project`
-> - Review code: `/spec cr`
+> - Start a new project: `/vibe-crafting new_project`
+> - Review code: `/vibe-crafting cr`
 > - Something else
 
 ### 5. Confirm

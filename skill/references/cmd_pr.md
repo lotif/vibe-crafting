@@ -1,4 +1,4 @@
-# `/spec pr` — Address PR Feedback
+# `/vibe-crafting pr` — Address PR Feedback
 
 Address review feedback from a GitHub pull request. Triage every unresolved comment with the user before any code changes. After they confirm, this command reuses the standard implement loop (coding agent → CR → commit) for the approved comments, with feedback sourced from GitHub instead of the local CR agent. Deferred comments become GitHub issues. Pushed-back comments get a reply and no code change.
 
@@ -45,8 +45,8 @@ Use the label **"PR Feedback Progress"** for the progress block. The full step l
 ## Invocation
 
 ```
-/spec pr
-/spec pr <pr-url-or-number>
+/vibe-crafting pr
+/vibe-crafting pr <pr-url-or-number>
 ```
 
 An argument is optional. A GitHub pull request URL or a PR number selects that PR. With no argument, the command discovers the PR from the current branch.
@@ -254,7 +254,7 @@ Deferred — tracked in [issue url].
 [concise why]
 
 ---
-*Deferred via `/spec pr`*
+*Deferred via `/vibe-crafting pr`*
 EOF
 )"
 ```
@@ -269,7 +269,7 @@ Deferred.
 [concise why]
 
 ---
-*Deferred via `/spec pr`*
+*Deferred via `/vibe-crafting pr`*
 EOF
 )"
 ```
@@ -284,7 +284,7 @@ Not implementing this.
 [concise why]
 
 ---
-*Reviewed via `/spec pr`*
+*Reviewed via `/vibe-crafting pr`*
 EOF
 )"
 ```
@@ -414,7 +414,7 @@ Fixed in [COMMIT_HASH].
 [1-2 sentence description of how it was resolved]
 
 ---
-*Addressed by AI coding agent via `/spec pr`*
+*Addressed by AI coding agent via `/vibe-crafting pr`*
 EOF
 )"
 ```
@@ -431,7 +431,7 @@ Fixed in [COMMIT_HASH].
 [1-2 sentence description of how it was resolved]
 
 ---
-*Addressed by AI coding agent via `/spec pr`*
+*Addressed by AI coding agent via `/vibe-crafting pr`*
 EOF
 )"
 ```

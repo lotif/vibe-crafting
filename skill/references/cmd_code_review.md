@@ -1,6 +1,6 @@
-# `/spec cr` — Code Review
+# `/vibe-crafting cr` — Code Review
 
-Structured, spec-aware code review. Aliases: `/spec cr`, `/spec code_review`.
+Structured, spec-aware code review. Aliases: `/vibe-crafting cr`, `/vibe-crafting code_review`.
 
 ## Key Principle
 
@@ -61,10 +61,10 @@ Present findings to the user:
 
 If issues exist and user wants fixes:
 
-- User can fix themselves, then re-run `/spec cr` with prior feedback
+- User can fix themselves, then re-run `/vibe-crafting cr` with prior feedback
 - Or coding agent can address them, then re-run CR with prior feedback
 
-Re-run `/spec cr` with prior feedback after fixes. What to act on is the user's call, not the reviewer's. If the user asks to apply the quick-fix candidates, spawn a quick-fix sub-agent with the instructions in [references/quick_fix_prompt.md](references/quick_fix_prompt.md) and the candidates verbatim.
+Re-run `/vibe-crafting cr` with prior feedback after fixes. What to act on is the user's call, not the reviewer's. If the user asks to apply the quick-fix candidates, spawn a quick-fix sub-agent with the instructions in [references/quick_fix_prompt.md](references/quick_fix_prompt.md) and the candidates verbatim.
 
 ## References
 
