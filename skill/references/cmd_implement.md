@@ -43,6 +43,15 @@ In `implement all`, Step 5 does not run per phase — one consolidated UI review
 
 Read `.specs_skill_state/current_project.md`. If no active project, ask the user to specify one.
 
+### On the project branch
+
+When the state file has a `Branch` line, implement on that branch. Do not ask which base again, and do not open a second branch.
+
+- If `git branch --show-current` already matches `Branch`, continue.
+- If it doesn't, and `git status --porcelain` is empty, check out `Branch` before spawning anyone.
+- If the working tree is dirty, stop and show the user what's uncommitted. Do not stash, discard, or commit unless they explicitly tell you to.
+- If there is no `Branch` line, the project predates this requirement. Implement on the current branch unless the user asks for a new one.
+
 ### Verify Spec Complete
 
 Check that all spec artifacts through `implementation_plan.md` have `status: complete`:

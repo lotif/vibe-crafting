@@ -28,7 +28,7 @@ Then the shortest real path from nothing to shipped:
 |---|---|---|
 | `/spec` | — | Router. Reads current state and suggests the next action. Also interprets open-ended requests. |
 | `/spec setup` | — | One-time per-repo setup. Adds `.specs_skill_state/` and `reviews/` to `.gitignore`, creates `/specs/projects/`, detects monorepo layout, checks for missing config. Idempotent. |
-| `/spec new project` | `/spec new_project`, `/spec new` | Plan a new project from scratch: project overview, functional spec, UI design (if relevant), architecture, component designs, implementation plan. Sets it as the active project. |
+| `/spec new project` | `/spec new_project`, `/spec new` | Plan a new project from scratch. Asks which base branch to start from, opens a new branch from that base, then writes the project overview, functional spec, UI design (if relevant), architecture, component designs, and implementation plan. Sets it as the active project. |
 | `/spec continue` | `/spec cont` | Resume the active project. Shows current state and routes to the next logical action. |
 | `/spec implement [all]` | `/spec impl` | Build the active project. `implement next` for one phase, `implement all` for every remaining phase, `implement phase N` for a specific one. Each phase runs code → review → commit. |
 | `/spec task` | — | A one-off change without the full spec process. Describe it inline, get the same implement loop (code → review → commit) with no planning artifacts. |

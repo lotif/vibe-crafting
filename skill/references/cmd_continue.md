@@ -10,13 +10,28 @@ Load `.specs_skill_state/current_project.md` to find active work. Two formats:
 
 ```
 Current Project: /specs/projects/PROJECT_NAME
+Branch: project-branch
+Base: main
 ```
+
+`Branch` and `Base` are present for projects started after the branch requirement. Older state files may only have the `Current Project` line.
 
 ```
 Current Task: tasks/[slug]
 ```
 
 If a task is active, skip to step 3's task branch.
+
+### On the project branch
+
+Skip this when the active work is a task, or when there is no active project.
+
+When the state file has a `Branch` line, later work on that project happens on that branch. Do not ask which base again, and do not open a second branch.
+
+- If `git branch --show-current` already matches `Branch`, continue.
+- If it doesn't, and `git status --porcelain` is empty, check out `Branch` before doing anything else.
+- If the working tree is dirty, stop and show the user what's uncommitted. Do not stash, discard, or commit unless they explicitly tell you to.
+- If there is no `Branch` line, the project predates this requirement. Stay on the current branch unless the user asks for a new one.
 
 ### 2. No Active Project
 

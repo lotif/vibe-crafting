@@ -2,6 +2,8 @@
 
 The primary planning flow. Creates a new project spec under `/specs/projects/PROJECT_NAME/` and walks through all planning steps.
 
+Every new project starts on a new git branch. Ask which base branch to start from, then open that branch, before any spec file is written.
+
 ## Pre-Check
 
 Before starting, check if there's an active project in `.specs_skill_state/current_project.md`.
@@ -17,17 +19,73 @@ If an active project exists and has incomplete work:
 
 Wait for user confirmation before proceeding.
 
-## Starting a New Project
+## Branch (Required)
 
-### Set Active Project
+Do this after the pre-check, and before creating the project folder or writing any spec file. Do not plan on the current branch.
 
-After confirming the project name and creating its folder, **immediately** set it as the active project:
+### Project name
+
+You need a project name for the spec folder and the branch. Use the name the user already gave. If they haven't named it, ask for a short name before asking about the base.
+
+Minor cleanup for filesystem safety: remove leading/trailing spaces, replace slashes with hyphens, otherwise keep it close to what they said. The branch slug is that name, lowercased, with spaces and other special characters turned into single hyphens.
+
+### Ask which base
+
+This question is required for every new project. Do not assume `main`, the current branch, or whatever the last project used.
+
+Find the real candidates:
+
+- Repo default: `git symbolic-ref --short refs/remotes/origin/HEAD`, then drop the `origin/` prefix. If that ref is missing, use the first of `main`, `master`, or `develop` that exists.
+- Current branch: `git branch --show-current`. Omit this option on a detached HEAD.
+- Other local branches: `git branch --format='%(refname:short)'`.
+
+Ask with numbered options. Put the repo default first and label it as the default, then the current branch when it differs, then a short list of other likely bases, then an escape hatch:
+
+> New projects are built on a new branch. Which base should this one start from?
+>
+> 1. `main` — repo default
+> 2. `current-branch` — current branch
+> 3. A different branch — reply with the name
+
+Wait for an answer. If the named base doesn't exist as a local branch or as `origin/<base>`, fetch it (`git fetch origin <base>`) and look again. If it still doesn't exist, say so and ask again. Do not create the project branch until the base resolves.
+
+### Clean tree
+
+`git status --porcelain` must be empty before you switch branches. If it isn't, stop and show the user what's uncommitted. Do not stash, discard, or commit unless they explicitly tell you to. Uncommitted work blocks the branch switch; it is not a reason to skip the new branch.
+
+If this directory is not a git repo (`git rev-parse --is-inside-work-tree` fails), stop and say so. Don't write specs until the work is in a git repo where a branch can be opened.
+
+### Open the branch
+
+Resolve the tip:
+
+- When `origin` exists, fetch the base: `git fetch origin <base>`. If the fetch fails and a local `<base>` exists, tell the user and use the local tip only if they confirm.
+- If `origin/<base>` exists, branch from `origin/<base>` so the project starts at the current remote tip.
+- Otherwise branch from the local `<base>`.
+
+The branch name is the project slug. If that branch already exists locally or on `origin`, don't check it out and don't treat it as this project. Ask whether to use `<slug>-2` (then `-3`, and so on) or a name they choose.
+
+Create and check it out from the resolved tip:
+
+```bash
+git checkout -b <branch> <resolved-base-ref>
+```
+
+Tell the user the branch name, the base, and the short commit you started from.
+
+### Record it
+
+Write `.specs_skill_state/current_project.md` immediately, before planning:
 
 ```
 Current Project: /specs/projects/PROJECT_NAME
+Branch: <branch>
+Base: <base>
 ```
 
-Write this to `.specs_skill_state/current_project.md` right away. Don't wait until the planning flow is complete.
+`Base` is the branch name they chose, not the `origin/` ref.
+
+## Starting a New Project
 
 ### Project Folder
 
@@ -37,7 +95,7 @@ Create the project folder:
 mkdir -p "specs/projects/PROJECT_NAME"
 ```
 
-Use the project name provided by the user. Minor cleanup for filesystem safety (remove leading/trailing spaces, replace slashes with hyphens), otherwise keep it close to what they said.
+Use the project name from the branch step.
 
 ## Question-Asking Format
 

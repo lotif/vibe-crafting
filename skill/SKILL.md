@@ -48,7 +48,7 @@ One-time (or incremental) setup for using the skill in a repo. Adds `.specs_skil
 
 ### `/spec new_project` or `/spec new`
 
-Create a new project from scratch. Walks through planning steps: project overview, functional spec, architecture (with optional component designs), and implementation plan. Sets this as your active project.
+Create a new project from scratch. Asks which base branch to start from, opens a new branch from that base, then walks through planning steps: project overview, functional spec, architecture (with optional component designs), and implementation plan. Sets this as your active project.
 
 → Read [new project command reference](references/cmd_new_project.md)
 
@@ -172,7 +172,11 @@ The file `.specs_skill_state/current_project.md` (git-ignored) tracks your activ
 
 ```
 Current Project: /specs/projects/project_name
+Branch: project-branch
+Base: main
 ```
+
+`Branch` and `Base` are written by `/spec new_project` when it opens the project branch. `Base` is the branch the user chose to start from.
 
 or for tasks:
 
