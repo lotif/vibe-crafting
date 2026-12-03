@@ -1,5 +1,5 @@
 ---
-name: spec
+name: vibe-crafting
 description: >
   Commands: new_project, continue, implement, task, research (research a topic on the web), cr (code review), deep cr (multi-phase code review), design crit (multi-phase spec review), pr (address PR feedback), setup, or open guidance
 
@@ -34,81 +34,81 @@ The skill is project-agnostic. It provides the process; your project-specific co
 
 The command references below hold the role definitions, process gates and prompt templates for each command. Compaction restores only this file — not them. **If this conversation has been compacted part-way through a command, re-read that command's reference file before your next action.**
 
-When compacting, preserve: this instruction, which `/spec` command is running, which phase and step it is on, and the handles of any sub-agents you hold — the coding agent's agent ID in particular, since you resume it for review feedback and commit.
+When compacting, preserve: this instruction, which `/vibe-crafting` command is running, which phase and step it is on, and the handles of any sub-agents you hold — the coding agent's agent ID in particular, since you resume it for review feedback and commit.
 
-During `/spec implement`, `/spec task` and `/spec pr` you are a **manager**: you spawn and resume sub-agents, triage review findings, run git, and print progress blocks. You do not write code, run tests, review code, or commit. Every coding round — including one that addresses review feedback — is code-reviewed before commit.
+During `/vibe-crafting implement`, `/vibe-crafting task` and `/vibe-crafting pr` you are a **manager**: you spawn and resume sub-agents, triage review findings, run git, and print progress blocks. You do not write code, run tests, review code, or commit. Every coding round — including one that addresses review feedback — is code-reviewed before commit.
 
 ## Command Reference
 
-### `/spec setup`
+### `/vibe-crafting setup`
 
 One-time (or incremental) setup for using the skill in a repo. Adds `.specs_skill_state/` to gitignore, creates `/specs/projects/` directories, detects monorepo layout, and checks for commonly-needed configuration.
 
 → Read [setup command reference](references/cmd_setup.md)
 
-### `/spec new_project` or `/spec new`
+### `/vibe-crafting new_project` or `/vibe-crafting new`
 
-Create a new project from scratch. Walks through planning steps: project overview, functional spec, architecture (with optional component designs), and implementation plan. Sets this as your active project.
+Create a new project from scratch. Asks which base branch to start from, opens a new branch from that base, then walks through planning steps: project overview, functional spec, architecture (with optional component designs), and implementation plan. Sets this as your active project.
 
 → Read [new project command reference](references/cmd_new_project.md)
 
-### `/spec continue` or `/spec cont`
+### `/vibe-crafting continue` or `/vibe-crafting cont`
 
 Resume work on the active project. Shows current state and routes to the next logical action — continue speccing, implement next phase, or review code.
 
 → Read [continue command reference](references/cmd_continue.md)
 
-### `/spec implement` or `/spec impl`
+### `/vibe-crafting implement` or `/vibe-crafting impl`
 
-Implement the active project. Routes to phase-specific or full implementation. Use `/spec implement next` for one phase, `/spec implement all` for all remaining, or `/spec implement phase N` for a specific phase.
+Implement the active project. Routes to phase-specific or full implementation. Use `/vibe-crafting implement next` for one phase, `/vibe-crafting implement all` for all remaining, or `/vibe-crafting implement phase N` for a specific phase.
 
 → Read [implement command reference](references/cmd_implement.md)
 
-### `/spec task`
+### `/vibe-crafting task`
 
 Implement a one-off task without a full spec. Describe what you want inline and get the same implement loop (coding agent, code review, commit) without planning artifacts.
 
 → Read [task command reference](references/cmd_task.md)
 
-### `/spec research`
+### `/vibe-crafting research`
 
-Research a topic on the web. Splits the topic into subtopics, runs a research sub-agent on each, and writes a tree of research docs under a single summary. Requires web search and web fetch tools. Runs standalone, or embedded in `/spec new_project` when a spec depends on knowledge you don't have yet.
+Research a topic on the web. Splits the topic into subtopics, runs a research sub-agent on each, and writes a tree of research docs under a single summary. Requires web search and web fetch tools. Runs standalone, or embedded in `/vibe-crafting new_project` when a spec depends on knowledge you don't have yet.
 
 → Read [research command reference](references/cmd_research.md)
 
-### `/spec pr`
+### `/vibe-crafting pr`
 
 Address review feedback from a GitHub pull request. Takes an optional PR URL or number, otherwise the PR for the current branch. Fetches unresolved comments, triages each one as implement, defer, or push back (with a link to the original comment), and waits until you confirm. Then opens a GitHub issue for each deferred comment, implements the approved set through the standard code review and triage, commits, pushes, and replies on each thread.
 
 → Read [PR feedback command reference](references/cmd_pr.md)
 
-### `/spec cr` or `/spec code_review`
+### `/vibe-crafting cr` or `/vibe-crafting code_review`
 
 Structured, spec-aware code review. Reviews `git diff` by default, or a specified scope. Always runs as a sub-agent with clean context.
 
 → Read [code review command reference](references/cmd_code_review.md)
 
-### `/spec deep cr` or `/spec deep review`
+### `/vibe-crafting deep cr` or `/vibe-crafting deep review`
 
 Multi-phase agentic code review. Compares current branch against its fork point, designs review phases tailored to the diff, runs focused sub-agents per phase, and produces persistent review artifacts.
 
 → Read [deep code review command reference](references/cmd_deep_code_review.md)
 
-### `/spec design crit` or `/spec crit`
+### `/vibe-crafting design crit` or `/vibe-crafting crit`
 
 Multi-phase agentic review of spec/design documents. Identifies design concerns, runs focused sub-agents per concern area, produces persistent review artifacts, and offers an interactive resolution phase to triage and fix issues found.
 
 → Read [design crit command reference](references/cmd_design_crit.md)
 
-### Bare `/spec` — Router
+### Bare `/vibe-crafting` — Router
 
 Reads current state (active project, artifact statuses) and presents relevant options. Never requires routing — direct commands always work. Can also interpret open-ended requests.
 
-To check state: read `.specs_skill_state/current_project.md` and scan artifact frontmatter. Always show `/spec task` as an available option. If no project exists, suggest `new_project`, `task`, or `setup`. If project in progress, show state and suggest the next action.
+To check state: read `.specs_skill_state/current_project.md` and scan artifact frontmatter. Always show `/vibe-crafting task` as an available option. If no project exists, suggest `new_project`, `task`, or `setup`. If project in progress, show state and suggest the next action.
 
-If the request is about learning or understanding something rather than building it — "what's the current state of the OpenEnv standard?", "how does Stripe's webhook retry work?", "which library should we use for Z?" — route to `/spec research`. Also suggest it when a user's project idea depends on an external standard, API, or library that neither of you can describe accurately from memory.
+If the request is about learning or understanding something rather than building it — "what's the current state of the OpenEnv standard?", "how does Stripe's webhook retry work?", "which library should we use for Z?" — route to `/vibe-crafting research`. Also suggest it when a user's project idea depends on an external standard, API, or library that neither of you can describe accurately from memory.
 
-**Not a command:** [shared/backlog_phase.md](references/shared/backlog_phase.md) — an interactive process for deciding a queue of open questions with the user. Written for the Backlog phase of `/spec implement`; reusable wherever a flow needs a batch of decisions.
+**Not a command:** [shared/backlog_phase.md](references/shared/backlog_phase.md) — an interactive process for deciding a queue of open questions with the user. Written for the Backlog phase of `/vibe-crafting implement`; reusable wherever a flow needs a batch of decisions.
 
 ## Project Structure
 
@@ -132,8 +132,8 @@ Research output lives in a folder per topic, with a `research_summary.md` at its
 
 | Invocation | Working folder |
 |------------|-------------|
-| Standalone `/spec research [topic]` | `/specs/research/[topic]/` |
-| During `/spec new_project` | `/specs/projects/PROJECT_NAME/research/[topic]/` |
+| Standalone `/vibe-crafting research [topic]` | `/specs/research/[topic]/` |
+| During `/vibe-crafting new_project` | `/specs/projects/PROJECT_NAME/research/[topic]/` |
 
 Research folders have no frontmatter status and are outside the artifact dependency chain — they're inputs to speccing, not spec artifacts.
 
@@ -172,7 +172,11 @@ The file `.specs_skill_state/current_project.md` (git-ignored) tracks your activ
 
 ```
 Current Project: /specs/projects/project_name
+Branch: project-branch
+Base: main
 ```
+
+`Branch` and `Base` are written by `/vibe-crafting new_project` when it opens the project branch. `Base` is the branch the user chose to start from.
 
 or for tasks:
 
@@ -188,12 +192,12 @@ This file is per-worktree (git-ignored), so you can have parallel worktrees with
 
 For monorepos (multiple sub-projects in one repo):
 
-- `/spec setup` discovers sub-projects by scanning for root markers (`pyproject.toml`, `package.json`, etc.)
+- `/vibe-crafting setup` discovers sub-projects by scanning for root markers (`pyproject.toml`, `package.json`, etc.)
 - Each sub-project gets its own `/specs/projects/` directory
 - `/specs/monorepo.md` at repo root describes the layout
 - Cross-project work lives at root `/specs/projects/`
 
-→ See `/spec setup` for discovery and setup.
+→ See `/vibe-crafting setup` for discovery and setup.
 
 ## Extensibility
 
@@ -205,4 +209,4 @@ The skill provides the process. Project-specific details come from your environm
 
 The skill references these generically: "run the project's automated checks" not "run `uv run ./checks.sh`."
 
-→ See `/spec setup` for help configuring external knowledge.
+→ See `/vibe-crafting setup` for help configuring external knowledge.

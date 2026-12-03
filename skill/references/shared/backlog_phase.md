@@ -1,6 +1,6 @@
 # The Backlog Phase
 
-**Load this file only when you reach the Backlog phase.** It is the last phase of a project that has a `backlog.md`, and it is the only phase in `/spec implement` that is interactive. Nothing here applies to any other phase, so don't read it during a normal run.
+**Load this file only when you reach the Backlog phase.** It is the last phase of a project that has a `backlog.md`, and it is the only phase in `/vibe-crafting implement` that is interactive. Nothing here applies to any other phase, so don't read it during a normal run.
 
 Your command file (`cmd_implement.md`) says what the backlog is for and how items get onto it. This file is how the phase gets *run*.
 
@@ -12,7 +12,7 @@ So the phase has three parts, in order, and none of them may be skipped or inter
 
 1. **Pre-flight** — sub-agents verify each item and gather the context the decisions need
 2. **The interview** — you and the user decide every item, in chat, deciding nothing else
-3. **Execution** — the decided work is built, as a phase run, as `/spec task` runs, or as a mix
+3. **Execution** — the decided work is built, as a phase run, as `/vibe-crafting task` runs, or as a mix
 
 The separation is the point. Implementing after each decision makes the user watch a build between every question, and it commits work before you know whether a later decision moots it.
 
@@ -197,7 +197,7 @@ One table, once, covering both what was decided and what will happen. This is th
 **You pick the shape.** There are two kinds of run and the plan may use either or both:
 
 - **Phase run** — the Single Phase Flow from `cmd_implement.md`, one coding agent writing `phase_plans/phase_N.md` and covering several items in one commit. Right when the remaining items are small and shallow — string fixes, a missing null check, a test gap — where separate commits would be noise.
-- **Task run** — a `/spec task`, one group of items, its own task file, review and commit. Right when an item is substantial, sits in its own area, or is worth isolating in the history so it can be reverted alone.
+- **Task run** — a `/vibe-crafting task`, one group of items, its own task file, review and commit. Right when an item is substantial, sits in its own area, or is worth isolating in the history so it can be reverted alone.
 
 Mixed is the common shape: the one or two real items as task runs, then a phase run that sweeps up the small ones. All task runs is right when every item is substantial. A single phase run is right when none of them are.
 
@@ -213,7 +213,7 @@ After approval, write each item's `Route` line into `backlog.md`, then expand St
 
 ### Task runs
 
-**Dispatch each as a single sub-agent** that runs the whole `/spec task` flow itself — task file through commit — spawning its own coding and CR agents internally. You track N runs, not N runs × seven steps each. That is the point of the nesting: your context stays small enough to hold the decisions.
+**Dispatch each as a single sub-agent** that runs the whole `/vibe-crafting task` flow itself — task file through commit — spawning its own coding and CR agents internally. You track N runs, not N runs × seven steps each. That is the point of the nesting: your context stays small enough to hold the decisions.
 
 Use the Backlog Task Run Prompt below.
 
@@ -306,7 +306,7 @@ EVIDENCE: [file:line references, the commit that already fixed it, why it no lon
 ### Backlog Task Run Prompt (fresh spawn, serial)
 
 ```
-You are running one `/spec task` for the Backlog phase of a spec-driven project. You are the manager of this task: read `references/cmd_task.md` and follow the full flow — task file, coding agent, code review and triage, commit, verify. Do not write code yourself.
+You are running one `/vibe-crafting task` for the Backlog phase of a spec-driven project. You are the manager of this task: read `references/cmd_task.md` and follow the full flow — task file, coding agent, code review and triage, commit, verify. Do not write code yourself.
 
 **Project specs:** [specs/projects/PROJECT_NAME/]
 **Backlog:** [specs/projects/PROJECT_NAME/backlog.md]
@@ -373,7 +373,7 @@ Return a short summary of what you built when implementation is complete and rea
 ### Backlog Wrap-Up Prompt (fresh spawn — only when every item was dismissed)
 
 ```
-You are running the only `/spec task` of the Backlog phase of a spec-driven project — the wrap-up. Every item was dismissed, so there is no code to write. You are the manager of this task: read `references/cmd_task.md` and follow the full flow, code review included. Do not write code yourself.
+You are running the only `/vibe-crafting task` of the Backlog phase of a spec-driven project — the wrap-up. Every item was dismissed, so there is no code to write. You are the manager of this task: read `references/cmd_task.md` and follow the full flow, code review included. Do not write code yourself.
 
 **Project specs:** [specs/projects/PROJECT_NAME/]
 **Backlog:** [specs/projects/PROJECT_NAME/backlog.md]

@@ -1,8 +1,8 @@
-# `/spec research` — Research a Topic
+# `/vibe-crafting research` — Research a Topic
 
 Research a topic on the web. Divides the topic into subtopics, dispatches a research sub-agent per subtopic, and produces a tree of research documents under a single summary.
 
-Use it standalone when you need to understand something before deciding what to build, or as a sub-step of `/spec new_project` when a spec depends on knowledge neither you nor the user has yet (a standard, an API, a library's real capabilities, prior art).
+Use it standalone when you need to understand something before deciding what to build, or as a sub-step of `/vibe-crafting new_project` when a spec depends on knowledge neither you nor the user has yet (a standard, an API, a library's real capabilities, prior art).
 
 ## Manager Role
 
@@ -79,14 +79,14 @@ Research does NOT write to `.specs_skill_state/current_project.md`. It is not re
 ## Invocation
 
 ```
-/spec research [topic]
+/vibe-crafting research [topic]
 ```
 
-Aliases: `/spec research` (with or without a colon before the topic).
+Aliases: `/vibe-crafting research` (with or without a colon before the topic).
 
 If invoked without a topic, ask the user what they want researched.
 
-The command also runs embedded in `/spec new_project` — see [Embedded Use](#embedded-use).
+The command also runs embedded in `/vibe-crafting new_project` — see [Embedded Use](#embedded-use).
 
 ## Research Folder
 
@@ -94,8 +94,8 @@ Everything for one research run lives under a single **working folder** — the 
 
 | Invocation | Working folder — `[working_folder]` |
 |---|---|
-| Standalone `/spec research [topic]` | `specs/research/[topic]/` |
-| Inside `/spec new_project` | `specs/projects/PROJECT_NAME/research/[topic]/` |
+| Standalone `/vibe-crafting research [topic]` | `specs/research/[topic]/` |
+| Inside `/vibe-crafting new_project` | `specs/projects/PROJECT_NAME/research/[topic]/` |
 
 Resolve it once, before writing the plan. Every `[working_folder]/...` path below is relative to it, and everything under it is identical in both cases.
 
@@ -129,7 +129,7 @@ Check that you have both capabilities available in this session:
 
 If **either** is missing, stop and tell the user:
 
-> I don't have web access in this session — research needs both a web search tool and a web fetch/read tool, and I'm missing [which one]. I can't run `/spec research` without them. You can enable web tools (or an MCP search server like Tavily) and re-run, or we can proceed without research.
+> I don't have web access in this session — research needs both a web search tool and a web fetch/read tool, and I'm missing [which one]. I can't run `/vibe-crafting research` without them. You can enable web tools (or an MCP search server like Tavily) and re-run, or we can proceed without research.
 
 Then stop. **Do not fall back to answering from model knowledge and call it research.** Recalled knowledge is stale, unsourced, and the user asked for research precisely because they wanted neither.
 
@@ -181,7 +181,7 @@ Present the plan and ask for approval:
 >
 > Proceed?
 
-**Approval is the default and is always required when `/spec research` is invoked directly.** It covers the *form* (are we researching the right things?) and the *cost* — unlike the other fan-out commands, this one spends money per unit, so say so and let the user weigh it.
+**Approval is the default and is always required when `/vibe-crafting research` is invoked directly.** It covers the *form* (are we researching the right things?) and the *cost* — unlike the other fan-out commands, this one spends money per unit, so say so and let the user weigh it.
 
 **The single exception:** the user has explicitly asked for this work to run without being asked questions. In that case, write the plan, state it in your progress output, and proceed without stopping. Being mid-flow in another command is *not* an exception — see [Embedded Use](#embedded-use).
 
@@ -221,7 +221,7 @@ This command pauses at exactly one point: **Step 2**, plan approval — unless t
 
 ## Embedded Use
 
-When research runs as part of another command (today: `/spec new_project`), it runs **split**:
+When research runs as part of another command (today: `/vibe-crafting new_project`), it runs **split**:
 
 - **Steps 0–2 run in the calling context** — the main thread the user is talking to. The user sees the plan and approves scope and cost there.
 - **Step 3 onward is dispatched from that same context.** The calling context spawns the subtopic agents and the summary agent directly.
@@ -230,7 +230,7 @@ Do **not** wrap this whole command in a single "research manager" sub-agent. Tha
 
 The "Research Progress" block still applies while research runs, even though the calling command may not be progress-tracked itself. It starts at Step 0 and ends at Step 5, then the calling command resumes.
 
-Being mid-flow in `/spec new_project` does not waive plan approval — an interactive speccing session is exactly where the user wants to see what's about to be researched.
+Being mid-flow in `/vibe-crafting new_project` does not waive plan approval — an interactive speccing session is exactly where the user wants to see what's about to be researched.
 
 ## Prompt Templates
 

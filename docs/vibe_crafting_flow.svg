@@ -34,8 +34,8 @@ text { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe U
       <rect class="paper" x="-12" y="64" width="1012" height="476" rx="14"/>
 
       <!-- ===== SPEC ===== -->
-      <rect class="chip-spec" x="-3.5" y="76" width="199" height="29" rx="8"/>
-      <text class="chip-t f-spec mid" x="96" y="96.5">/spec new project</text>
+      <rect class="chip-spec" x="-3.5" y="76" width="308" height="29" rx="8"/>
+      <text class="chip-t f-spec mid" x="150.5" y="96.5">/vibe-crafting new project</text>
 
       <path class="ln spec" d="M126,130 H880"/>
       <path class="ln build" d="M880,130 A80,80 0 0 1 880,290 H120"/>
@@ -60,8 +60,8 @@ text { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe U
       <text class="lbl mid" x="838" y="162">Implementation plan</text>
 
       <!-- ===== IMPLEMENT ===== -->
-      <rect class="chip-build" x="741" y="312" width="218" height="29" rx="8"/>
-      <text class="chip-t f-build mid" x="850" y="332.5">/spec implement all</text>
+      <rect class="chip-build" x="639" y="312" width="320" height="29" rx="8"/>
+      <text class="chip-t f-build mid" x="799" y="332.5">/vibe-crafting implement all</text>
       <rect class="f-build" x="798" y="277" width="104" height="26" rx="13"/>
       <text class="badge-t mid" x="850" y="294">IMPLEMENT</text>
 
@@ -114,9 +114,9 @@ text { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe U
       <circle class="st ship" cx="480" cy="450" r="9"/>
       <circle class="st ship opt" cx="640" cy="450" r="9"/>
       <circle class="f-ship" cx="800" cy="450" r="12"/><circle class="paper" cx="800" cy="450" r="4.5"/>
-      <text class="lbl mid" x="320" y="482">Deep code review</text><rect class="chip-ship" x="271" y="488" width="98" height="18" rx="5"/><text class="chip-t chip-sm f-ship mid" x="320" y="500.5">/spec deep cr</text>
+      <text class="lbl mid" x="320" y="482">Deep code review</text><rect class="chip-ship" x="236" y="488" width="168" height="18" rx="5"/><text class="chip-t chip-sm f-ship mid" x="320" y="500.5">/vibe-crafting deep cr</text>
       <text class="lbl mid" x="480" y="482">Open PR</text>
-      <text class="lbl mid" x="640" y="482">Address PR feedback</text><rect class="chip-ship" x="607" y="488" width="66" height="18" rx="5"/><text class="chip-t chip-sm f-ship mid" x="640" y="500.5">/spec pr</text>
+      <text class="lbl mid" x="640" y="482">Address PR feedback</text><rect class="chip-ship" x="569" y="488" width="142" height="18" rx="5"/><text class="chip-t chip-sm f-ship mid" x="640" y="500.5">/vibe-crafting pr</text>
       <text class="lbl mid" x="800" y="482">Merge</text>
 
       <!-- legend -->

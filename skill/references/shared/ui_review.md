@@ -1,6 +1,6 @@
 # UI Review
 
-The human review step for user-visible changes. Shared by `/spec implement`, `/spec task`, and `/spec pr` — your command file says where it sits in the step list and what step number it gets.
+The human review step for user-visible changes. Shared by `/vibe-crafting implement`, `/vibe-crafting task`, and `/vibe-crafting pr` — your command file says where it sits in the step list and what step number it gets.
 
 ## Why It Runs After Commit
 
@@ -49,7 +49,7 @@ A quick fix names the element and the adjustment; a functional change would need
 
 ## Consolidated Review (`implement all`)
 
-`/spec implement all` does **not** run this step per phase — the `all` directive means the run does not stop for it. Instead:
+`/vibe-crafting implement all` does **not** run this step per phase — the `all` directive means the run does not stop for it. Instead:
 
 1. Keep each phase's `<ui_review>` block as you go
 2. After the last phase commits and verifies, present **one** review covering the whole run, bullets grouped under their phase

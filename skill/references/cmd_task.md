@@ -1,4 +1,4 @@
-# `/spec task` — Implement a Task
+# `/vibe-crafting task` — Implement a Task
 
 Implement a one-off task without a full spec.
 
@@ -40,12 +40,12 @@ Use the label **"Task Progress"** for the progress block. The full step list for
 ## Invocation
 
 ```
-/spec task: [description of what to do]
+/vibe-crafting task: [description of what to do]
 ```
 
-Aliases: `/spec task` (with or without colon before description).
+Aliases: `/vibe-crafting task` (with or without colon before description).
 
-If invoked without a description (`/spec task` alone), ask the user what they want to do.
+If invoked without a description (`/vibe-crafting task` alone), ask the user what they want to do.
 
 ## Step 0a: Clarify/Pushback Phase
 
@@ -63,7 +63,7 @@ Before implementing, evaluate whether the task description is clear enough to ac
 
 If the scope reveals itself to be large enough for a full spec, suggest it:
 
-> This sounds like it might benefit from a full project spec. Want to use `/spec new_project` instead, or proceed as a task?
+> This sounds like it might benefit from a full project spec. Want to use `/vibe-crafting new_project` instead, or proceed as a task?
 
 User decides — no automatic escalation.
 

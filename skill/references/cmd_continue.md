@@ -1,4 +1,4 @@
-# `/spec continue` — Resume Work
+# `/vibe-crafting continue` — Resume Work
 
 Resume work on the active project. The "what should I do next?" command.
 
@@ -10,13 +10,28 @@ Load `.specs_skill_state/current_project.md` to find active work. Two formats:
 
 ```
 Current Project: /specs/projects/PROJECT_NAME
+Branch: project-branch
+Base: main
 ```
+
+`Branch` and `Base` are present for projects started after the branch requirement. Older state files may only have the `Current Project` line.
 
 ```
 Current Task: tasks/[slug]
 ```
 
 If a task is active, skip to step 3's task branch.
+
+### On the project branch
+
+Skip this when the active work is a task, or when there is no active project.
+
+When the state file has a `Branch` line, later work on that project happens on that branch. Do not ask which base again, and do not open a second branch.
+
+- If `git branch --show-current` already matches `Branch`, continue.
+- If it doesn't, and `git status --porcelain` is empty, check out `Branch` before doing anything else.
+- If the working tree is dirty, stop and show the user what's uncommitted. Do not stash, discard, or commit unless they explicitly tell you to.
+- If there is no `Branch` line, the project predates this requirement. Stay on the current branch unless the user asks for a new one.
 
 ### 2. No Active Project
 
@@ -37,7 +52,7 @@ Set the selected project as active and proceed to step 3.
 
 **If active work is a task** (`Current Task:` format):
 - Read the task file from `.specs_skill_state/tasks/[slug].md`
-- If `status: active`: offer to resume implementation (re-enter the implement flow via `/spec task` mechanics)
+- If `status: active`: offer to resume implementation (re-enter the implement flow via `/vibe-crafting task` mechanics)
 - If `status: complete`: report done, suggest next action
 
 Task resume enters the implementation flow directly — no clarification re-run.
@@ -77,15 +92,15 @@ Load the corresponding step reference file (step_functional_spec.md, step_archit
 >
 > Implement next phase only, or all remaining phases?
 
-This routes to `/spec implement` behavior.
+This routes to `/vibe-crafting implement` behavior.
 
 **If all phases complete:**
 
 > Project [PROJECT_NAME] — all phases implemented!
 >
 > What would you like to do?
-> - Start a new project: `/spec new_project`
-> - Review code: `/spec cr`
+> - Start a new project: `/vibe-crafting new_project`
+> - Review code: `/vibe-crafting cr`
 > - Something else
 
 ### 5. Confirm

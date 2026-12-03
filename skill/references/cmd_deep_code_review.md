@@ -1,4 +1,4 @@
-# `/spec deep cr` — Deep Code Review
+# `/vibe-crafting deep cr` — Deep Code Review
 
 Multi-phase agentic code review. Compares the current branch against its fork point, designs review phases tailored to the diff, runs focused sub-agents per phase, and produces persistent review artifacts.
 

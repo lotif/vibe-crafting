@@ -146,6 +146,6 @@ A functional change is unreviewed, uncommitted code like any other, so every ste
 - Output the progress block **after every sub-agent return**, before doing anything else.
 - Mark each step as it completes. Show the current step as "in progress."
 - **After outputting the progress block, immediately proceed to the next pending step.** Do not wait for user input. Do not ask what to do next. The progress block tells you what to do next — do it.
-- The ONLY reasons to stop and wait for the user: (1) escalation/roadblock from the coding agent, (2) the UI review step, which comes after the work is committed, (3) after the final step (the flow is complete), (4) the Backlog phase in `/spec implement`, per its command file.
-- In `/spec implement all`, the per-phase UI review is deferred to a single consolidated review at the end of the run. Finishing a phase is never a reason to stop — the next phase's progress block is your next output.
+- The ONLY reasons to stop and wait for the user: (1) escalation/roadblock from the coding agent, (2) the UI review step, which comes after the work is committed, (3) after the final step (the flow is complete), (4) the Backlog phase in `/vibe-crafting implement`, per its command file.
+- In `/vibe-crafting implement all`, the per-phase UI review is deferred to a single consolidated review at the end of the run. Finishing a phase is never a reason to stop — the next phase's progress block is your next output.
 - If a step sends you back to an earlier step (e.g., commit hook failure → back to Step 1b), update the block to reflect the reset, increment the round counter, and keep going.
