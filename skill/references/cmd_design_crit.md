@@ -245,7 +245,7 @@ Show the user:
 - If critical issues exist: list them prominently with spec file references
 - Prompt: "Ready to work through issues? Say 'resolve' to start the resolution phase, or review the findings in the review folder first."
 
-If you publish this review on GitHub, the review body and every inline comment start with the attribution note. Kind is `Code review` on the body and `Comment` on each comment. Command is `/vibe-crafting design crit`.
+If you publish this review on GitHub, the review body starts with the attribution note. Kind is `Code review`. Command is `/vibe-crafting design crit`. Inline comments on that review do not get their own note.
 
 → Read [references/shared/github_attribution.md](shared/github_attribution.md).
 

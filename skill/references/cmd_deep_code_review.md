@@ -226,7 +226,7 @@ Show the user:
 - Any phase that could not be completed, and what it leaves unreviewed
 - If critical issues exist: list them prominently with file references
 
-If you publish this review on GitHub, the review body and every inline comment start with the attribution note. Kind is `Code review` on the body and `Comment` on each comment. Command is `/vibe-crafting deep cr`.
+If you publish this review on GitHub, the review body starts with the attribution note. Kind is `Code review`. Command is `/vibe-crafting deep cr`. Inline comments on that review do not get their own note.
 
 → Read [references/shared/github_attribution.md](shared/github_attribution.md).
 
