@@ -16,7 +16,7 @@ Fill every bracket before posting. Never publish the brackets.
 
 Post the note with the text. Publishing does not wait on a review of that comment, review, or description.
 
-- **User** is the person the skill is working for. Use their name. They review published comments, reviews, and pull request descriptions afterward and remove any they do not approve. The words `with their review and approval` stay as written.
+- **User** is the person the skill is working for. Use their first name only. They review published comments, reviews, and pull request descriptions afterward and remove any they do not approve. The words `with their review and approval` stay as written.
 - **Kind** is one of:
   - `Comment` — a comment that is not part of a review, such as a thread reply or a pull request issue comment
   - `Code review` — the body of a pull request review
