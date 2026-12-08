@@ -245,6 +245,10 @@ Show the user:
 - If critical issues exist: list them prominently with spec file references
 - Prompt: "Ready to work through issues? Say 'resolve' to start the resolution phase, or review the findings in the review folder first."
 
+If you publish this review on GitHub, the review body and every inline comment start with the attribution note. Kind is `Code review` on the body and `Comment` on each comment. Command is `/vibe-crafting design crit`.
+
+→ Read [references/shared/github_attribution.md](shared/github_attribution.md).
+
 ## Step 5: Resolution — Interactive
 
 This phase is fully interactive. The user drives all decisions.

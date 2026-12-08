@@ -226,6 +226,10 @@ Show the user:
 - Any phase that could not be completed, and what it leaves unreviewed
 - If critical issues exist: list them prominently with file references
 
+If you publish this review on GitHub, the review body and every inline comment start with the attribution note. Kind is `Code review` on the body and `Comment` on each comment. Command is `/vibe-crafting deep cr`.
+
+→ Read [references/shared/github_attribution.md](shared/github_attribution.md).
+
 ## Autonomous Flow
 
 → [fan-out pattern: Autonomous Flow](shared/fan_out_pattern.md#autonomous-flow) and [Non-Interactive](shared/fan_out_pattern.md#non-interactive). Read both — a review that stops halfway to ask a question is the failure mode they exist to prevent.

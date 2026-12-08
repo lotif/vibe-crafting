@@ -66,8 +66,15 @@ If issues exist and user wants fixes:
 
 Re-run `/vibe-crafting cr` with prior feedback after fixes. What to act on is the user's call, not the reviewer's. If the user asks to apply the quick-fix candidates, spawn a quick-fix sub-agent with the instructions in [references/quick_fix_prompt.md](references/quick_fix_prompt.md) and the candidates verbatim.
 
+## Posting to GitHub
+
+When you submit this review on GitHub, the review body and every inline comment start with the attribution note. Kind is `Code review` on the review body and `Comment` on each inline comment. Command is `/vibe-crafting cr`. The findings you present in chat stay in the format above — add the note at publish time, not in the CR sub-agent's return.
+
+→ Read [references/shared/github_attribution.md](shared/github_attribution.md).
+
 ## References
 
 - [references/spawning_subagents.md](references/spawning_subagents.md) — How to spawn sub-agents
 - [references/cr_agent_prompt.md](references/cr_agent_prompt.md) — Prompt passed to CR sub-agent
 - [references/quick_fix_prompt.md](references/quick_fix_prompt.md) — Prompt passed to quick-fix sub-agents
+- [references/shared/github_attribution.md](references/shared/github_attribution.md) — Note required at the top of a GitHub review, its comments, and a PR description
