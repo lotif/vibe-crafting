@@ -36,7 +36,7 @@ Then the shortest real path from nothing to shipped:
 | `/vibe-crafting cr` | `/vibe-crafting code_review` | Fast, spec-aware code review of the current diff (or a scope you name). Always runs in a sub-agent with clean context. |
 | `/vibe-crafting deep cr` | `/vibe-crafting deep review` | Multi-phase agentic review of the whole branch against its fork point. Designs review phases for the diff, runs focused sub-agents in parallel, writes persistent review artifacts. |
 | `/vibe-crafting design crit` | `/vibe-crafting crit` | A multi-agent design review. Ends with an interactive pass to triage and fix what it found. |
-| `/vibe-crafting pr` | — | Address GitHub PR feedback. Finds the PR for the branch, pulls unresolved comments, fixes them through the standard CR loop, commits, pushes, and replies to each thread. |
+| `/vibe-crafting pr` | — | Address GitHub PR feedback. Finds the PR for the branch, pulls unresolved comments and review summaries, fixes them through the standard CR loop, commits, pushes, and replies to each thread. |
 
 Full details for each command live in [`skill/references/`](skill/references), one file per command. The skill loads them on demand.
 
