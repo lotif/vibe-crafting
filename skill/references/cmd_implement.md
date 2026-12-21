@@ -339,6 +339,12 @@ When the manager receives a roadblock message:
 2. Resume the coding agent with the user's decision
 3. Continue the single-phase flow from wherever the coding agent left off
 
+## Opening a pull request
+
+This command does not open a pull request on its own. If you open or update one for the work, the description starts with the attribution note. Kind is `Pull request`. Command is `/vibe-crafting implement`.
+
+→ Read [references/shared/github_attribution.md](shared/github_attribution.md).
+
 ## References
 
 - [references/spawning_subagents.md](references/spawning_subagents.md) — How to spawn and resume sub-agents
